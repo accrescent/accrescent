@@ -8,7 +8,6 @@ object DataKey {
     const val APP_ID = "APP_ID"
     const val BYTES_DOWNLOADED = "BYTES_DOWNLOADED"
     const val ERROR_TYPE = "ERROR_TYPE"
-    const val IS_GENTLE_UPDATE = "IS_GENTLE_UPDATE"
     const val TOTAL_BYTES_TO_DOWNLOAD = "TOTAL_BYTES_TO_DOWNLOAD"
     const val UNARCHIVE_ID = "UNARCHIVE_ID"
 }

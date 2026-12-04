@@ -13,6 +13,7 @@ import androidx.work.OutOfQuotaPolicy
 import androidx.work.WorkInfo
 import androidx.work.WorkManager
 import androidx.work.workDataOf
+import app.accrescent.client.BuildConfig
 import app.accrescent.client.workers.AppInstallWorker
 import app.accrescent.client.workers.AppUpdateWorker
 import app.accrescent.client.workers.DataKey
@@ -68,14 +69,19 @@ class InstallWorkRepository @Inject constructor(@ApplicationContext private val 
         userInitiated: Boolean,
         networkType: NetworkType = NetworkType.CONNECTED,
     ) {
+        // Perform background updates only while the device is idle so that they are less likely to
+        // kill apps the user is using, exempting self-updates since waiting for idle is currently
+        // too passive for us to feel safe doing it for self updates
+        val requiresDeviceIdle = !userInitiated && appId != BuildConfig.APPLICATION_ID
+
         val workRequest = OneTimeWorkRequestBuilder<AppUpdateWorker>()
-            .setInputData(
-                workDataOf(
-                    DataKey.APP_ID to appId,
-                    DataKey.IS_GENTLE_UPDATE to !userInitiated,
-                )
+            .setInputData(workDataOf(DataKey.APP_ID to appId))
+            .setConstraints(
+                Constraints.Builder()
+                    .setRequiredNetworkType(networkType)
+                    .setRequiresDeviceIdle(requiresDeviceIdle)
+                    .build()
             )
-            .setConstraints(Constraints.Builder().setRequiredNetworkType(networkType).build())
             .apply {
                 if (userInitiated) {
                     setExpedited(OutOfQuotaPolicy.RUN_AS_NON_EXPEDITED_WORK_REQUEST)
