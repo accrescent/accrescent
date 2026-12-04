@@ -42,8 +42,6 @@ import java.io.InputStream
 import java.io.OutputStream
 import java.security.MessageDigest
 
-// 3 days
-private const val GENTLE_UPDATE_CONSTRAINT_TIMEOUT_MILLIS = 259200000L
 private const val LOG_TAG = "AppManager"
 
 class AppManager @Inject constructor(
@@ -136,36 +134,17 @@ class AppManager @Inject constructor(
                         PendingIntent.FLAG_MUTABLE,
                     )
 
+                    // Intentionally avoid using the InstallConstraints API (e.g.,
+                    // commitSessionAfterInstallConstraintsAreMet()) because it is buggy, failing to
+                    // ever meet install constraints for some apps and thus leaving sessions stuck
+                    // and causing severe battery drain. See
+                    // https://github.com/accrescent/accrescent/issues/871. Instead, require the
+                    // device to be idle for background updates
+                    //
                     // We don't distribute Accrescent via Google Play, so this lint is irrelevant to
                     // us
                     @SuppressLint("RequestInstallPackagesPolicy")
-                    if (
-                        params is InstallTaskParams.Update &&
-                        params.isGentle &&
-                        Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE &&
-                        // GENTLE_UPDATE is too passive for us to feel safe using it for self
-                        // updates, so commit normally when performing a self update
-                        params.appId != BuildConfig.APPLICATION_ID
-                    ) {
-                        try {
-                            context
-                                .packageManager
-                                .packageInstaller
-                                .commitSessionAfterInstallConstraintsAreMet(
-                                    sessionId,
-                                    pendingIntent.intentSender,
-                                    PackageInstaller.InstallConstraints.GENTLE_UPDATE,
-                                    GENTLE_UPDATE_CONSTRAINT_TIMEOUT_MILLIS,
-                                )
-                        } catch (_: SecurityException) {
-                            // We're not the installer of record, possibly because the app was
-                            // uninstalled before we attempted to update it, so fall back to
-                            // committing the usual way
-                            session.commit(pendingIntent.intentSender)
-                        }
-                    } else {
-                        session.commit(pendingIntent.intentSender)
-                    }
+                    session.commit(pendingIntent.intentSender)
                 } catch (t: Throwable) {
                     session.abandon()
                     throw t
