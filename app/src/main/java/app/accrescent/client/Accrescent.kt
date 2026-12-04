@@ -29,6 +29,13 @@ class Accrescent : Application(), Configuration.Provider {
     override fun onCreate() {
         super.onCreate()
 
+        // Enable hybrid post-quantum key exchange (specifically X25519MLKEM768) for TLS connections
+        // made with the platform's Conscrypt when it's supported (Android 17+ and older OSs with a
+        // recent enough Conscrypt Mainline module) since it isn't enabled by default in the
+        // platform yet. The preference list is sourced from
+        // https://github.com/google/conscrypt/blob/dbd45d1b1d69eaacaa2027660ea857a43b230e28/common/src/main/java/org/conscrypt/NativeSsl.java#L430-L439.
+        System.setProperty("jdk.tls.namedGroups", "X25519MLKEM768,X25519,P-256,P-384")
+
         val notificationManager = getSystemService(NotificationManager::class.java)
         notificationManager.createNotificationChannels(
             listOf(
