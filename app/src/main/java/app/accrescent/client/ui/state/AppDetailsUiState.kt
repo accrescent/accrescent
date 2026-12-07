@@ -240,13 +240,12 @@ private fun Float.toPercentString(context: Context): String {
         NumberFormatter
             .withLocale(locale)
             .unit(MeasureUnit.PERCENT)
-            .precision(Precision.fixedFraction(1))
+            .precision(Precision.integer())
             .format(this * 100)
             .toString()
     } else {
         NumberFormat
             .getPercentInstance(locale)
-            .apply { minimumFractionDigits = 1 }
             .format(this)
     }
 }
