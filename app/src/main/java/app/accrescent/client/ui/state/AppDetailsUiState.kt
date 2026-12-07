@@ -246,10 +246,7 @@ private fun Float.toPercentString(context: Context): String {
     } else {
         NumberFormat
             .getPercentInstance(locale)
-            .apply {
-                minimumFractionDigits = 1
-                maximumIntegerDigits = 1
-            }
+            .apply { minimumFractionDigits = 1 }
             .format(this)
     }
 }
