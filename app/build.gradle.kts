@@ -199,6 +199,9 @@ dependencies {
     implementation(libs.work.runtime)
     ksp(libs.dagger.compiler)
     ksp(libs.hilt.compiler)
+    // Explicitly depend on kotlin-metadata-jvm so that Dagger doesn't break the build when we
+    // upgrade Kotlin
+    ksp(libs.kotlin.metadata.jvm)
     ksp(libs.room.compiler)
 
     lintChecks(libs.compose.lint)
