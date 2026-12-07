@@ -6,7 +6,6 @@ package app.accrescent.client.ui.state
 
 import android.content.Context
 import android.icu.number.NumberFormatter
-import android.icu.number.Precision
 import android.icu.util.MeasureUnit
 import android.os.Build
 import androidx.compose.runtime.Composable
@@ -114,10 +113,10 @@ sealed class AppDetailsUiState {
             InstallTaskState.NotRunning -> null
 
             is InstallTaskState.DownloadRunning -> {
-                val normalizedProgress = installTaskState.progress.downloadedBytes.toFloat() /
-                        installTaskState.progress.totalBytes
-                val percentString = normalizedProgress.toPercentString(LocalContext.current)
-                val roundedTotalMegabytes = installTaskState.progress.totalBytes / 1024 / 1024
+                val progress = installTaskState.progress
+                val percentString = (progress.downloadedBytes * 100 / progress.totalBytes)
+                    .toPercentString(LocalContext.current)
+                val roundedTotalMegabytes = progress.totalBytes / 1024 / 1024
 
                 stringResource(
                     R.string.downloading_with_progress,
@@ -233,19 +232,16 @@ sealed class AppDetailsUiState {
     data class LoadingError(val error: AppDetailsLoadState.Error) : AppDetailsUiState()
 }
 
-private fun Float.toPercentString(context: Context): String {
+private fun Long.toPercentString(context: Context): String {
     val locale = context.resources.configuration.locales.get(0)
 
     return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
         NumberFormatter
             .withLocale(locale)
             .unit(MeasureUnit.PERCENT)
-            .precision(Precision.integer())
-            .format(this * 100)
+            .format(this)
             .toString()
     } else {
-        NumberFormat
-            .getPercentInstance(locale)
-            .format(this)
+        NumberFormat.getPercentInstance(locale).format(this / 100.0)
     }
 }
