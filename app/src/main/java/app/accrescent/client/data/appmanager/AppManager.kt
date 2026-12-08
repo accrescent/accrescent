@@ -83,9 +83,6 @@ class AppManager @Inject constructor(
             sessionSize = totalDownloadSize,
             unarchiveId = if (params is InstallTaskParams.Unarchive) params.unarchiveId else null,
         )
-        val sessionId = createInstallSession(sessionParams)
-            .mapLeft { InstallTaskError.InstallSessionCreation(it) }
-            .bind()
 
         // Attempt to update signing certificates before installation
         try {
@@ -99,7 +96,17 @@ class AppManager @Inject constructor(
             .getAppMinVersionCode(params.appId)
             ?: raise(InstallTaskError.NoMinVersionCode)
 
+        val sessionId = createInstallSession(sessionParams)
+            .mapLeft { InstallTaskError.InstallSessionCreation(it) }
+            .bind()
         openInstallSession(sessionId)
+            .onLeft {
+                try {
+                    context.packageManager.packageInstaller.abandonSession(sessionId)
+                } catch (_: SecurityException) {
+                    // The session doesn't exist or we don't own it, so there's nothing to clean up
+                }
+            }
             .mapLeft { InstallTaskError.InstallSessionOpen(it) }
             .bind()
             .use { session ->
