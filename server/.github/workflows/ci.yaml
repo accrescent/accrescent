@@ -1,0 +1,123 @@
+# SPDX-FileCopyrightText: © 2023 Logan Magee
+#
+# SPDX-License-Identifier: AGPL-3.0-only
+
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build-jvm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v6.3.0
+        with:
+          distribution: temurin
+          java-version: 25
+      - uses: gradle/actions/setup-gradle@v6.5.0
+        with:
+          # The default cache-provider of "enhanced" requires agreeing to the Gradle ToS, which has
+          # questionable terms, so use the open source cache provider instead. See
+          # https://github.com/gradle/actions/issues/917.
+          cache-provider: basic
+      - run: ./gradlew assemble
+
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v6.3.0
+        with:
+          distribution: temurin
+          java-version: 25
+      - uses: gradle/actions/setup-gradle@v6.5.0
+        with:
+          # The default cache-provider of "enhanced" requires agreeing to the Gradle ToS, which has
+          # questionable terms, so use the open source cache provider instead. See
+          # https://github.com/gradle/actions/issues/917.
+          cache-provider: basic
+      - run: ./gradlew lint
+
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v6.3.0
+        with:
+          distribution: temurin
+          java-version: 25
+      - uses: gradle/actions/setup-gradle@v6.5.0
+        with:
+          # The default cache-provider of "enhanced" requires agreeing to the Gradle ToS, which has
+          # questionable terms, so use the open source cache provider instead. See
+          # https://github.com/gradle/actions/issues/917.
+          cache-provider: basic
+      - run: ./gradlew test
+      - if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: test-output
+          path: server/build/reports/tests/test/
+
+  integration-test:
+    permissions:
+      contents: read
+      id-token: write
+    # Skip if we can't authenticate to Google Cloud to prevent spurious job failures. This check
+    # isn't what prevents other repositories from accessing GCP credentials; that check is done by
+    # GitHub, which denies OIDC token access to pull_request jobs (see
+    # https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#how-permissions-are-calculated-for-a-workflow-job),
+    # and Google Cloud, which rejects credentials that don't match our configured attribute
+    # conditions (see
+    # https://docs.cloud.google.com/iam/docs/workload-identity-federation-with-deployment-pipelines#conditions).
+    if: >-
+      github.repository == 'accrescent/server' &&
+      (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == 'accrescent/server')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v6.3.0
+        with:
+          distribution: temurin
+          java-version: 25
+      - uses: gradle/actions/setup-gradle@v6.5.0
+        with:
+          # The default cache-provider of "enhanced" requires agreeing to the Gradle ToS, which has
+          # questionable terms, so use the open source cache provider instead. See
+          # https://github.com/gradle/actions/issues/917.
+          cache-provider: basic
+      - uses: google-github-actions/auth@v3.0.0
+        with:
+          project_id: ${{ vars.GOOGLE_CLOUD_PROJECT_ID }}
+          service_account: ${{ vars.GOOGLE_CLOUD_SERVICE_ACCOUNT }}
+          workload_identity_provider: ${{ vars.GOOGLE_CLOUD_WORKLOAD_IDENTITY_PROVIDER }}
+      # Use intermediate environment variables for a little extra security. See
+      # https://docs.github.com/en/actions/reference/security/secure-use#use-an-intermediate-environment-variable.
+      - run: >
+          ./gradlew integrationTest
+          -PintegrationTest.secretManager.secretVersion="$SECRET_MANAGER_TEST_SECRET_VERSION"
+          -PintegrationTest.gcs.bucket="$GCS_TEST_BUCKET"
+        env:
+          SECRET_MANAGER_TEST_SECRET_VERSION: ${{ vars.SECRET_MANAGER_TEST_SECRET_VERSION }}
+          GCS_TEST_BUCKET: ${{ vars.GCS_TEST_BUCKET }}
+      - if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: integration-test-output
+          path: server/build/reports/tests/integrationTest/
