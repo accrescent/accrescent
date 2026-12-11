@@ -1,0 +1,52 @@
+# SPDX-FileCopyrightText: © 2023 Logan Magee
+#
+# SPDX-License-Identifier: AGPL-3.0-only
+
+/appdata
+*.db
+.env
+/integration-test.properties
+.gradle
+build/
+!gradle/wrapper/gradle-wrapper.jar
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+bin/
+!**/src/main/**/bin/
+!**/src/test/**/bin/
+
+### IntelliJ IDEA ###
+.idea/*
+!.idea/externalDependencies.xml
+*.iws
+*.iml
+*.ipr
+out/
+!**/src/main/**/out/
+!**/src/test/**/out/
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+### VS Code ###
+.vscode/
+
+### Misc
+.kotlin/
+
+### Android
+.cxx/
+local.properties
