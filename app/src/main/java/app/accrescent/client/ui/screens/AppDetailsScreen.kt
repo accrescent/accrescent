@@ -1,6 +1,8 @@
 // SPDX-FileCopyrightText: © 2022 The Accrescent Contributors
+// SPDX-FileCopyrightText: Copyright (c) 2021-2022 Logan Magee
+// SPDX-FileCopyrightText: Copyright (c) 2021-2025 Logan Magee
 //
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: Apache-2.0 AND ISC
 
 package app.accrescent.client.ui.screens
 

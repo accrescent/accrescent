@@ -7,3 +7,151 @@ version = 1
 path = "app/src/main/res/values-*/strings.xml"
 SPDX-FileCopyrightText = "The Accrescent Contributors"
 SPDX-License-Identifier = "Apache-2.0"
+
+# Annotations for translations containing ISC-licensed contributions
+[[annotations]]
+path = [
+    "app/src/main/res/values-lzh/strings.xml",
+    "app/src/main/res/values-mr/strings.xml",
+    "app/src/main/res/values-or/strings.xml",
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "Copyright (c) 2021-2023 Logan Magee"
+SPDX-License-Identifier = "Apache-2.0 AND ISC"
+
+[[annotations]]
+path = [
+    "app/src/main/res/values-bg/strings.xml",
+    "app/src/main/res/values-bn/strings.xml",
+    "app/src/main/res/values-ca/strings.xml",
+    "app/src/main/res/values-et/strings.xml",
+    "app/src/main/res/values-fi/strings.xml",
+    "app/src/main/res/values-gl/strings.xml",
+    "app/src/main/res/values-ka/strings.xml",
+    "app/src/main/res/values-lv/strings.xml",
+    "app/src/main/res/values-ota/strings.xml",
+    "app/src/main/res/values-pa-rPK/strings.xml",
+    "app/src/main/res/values-pa/strings.xml",
+    "app/src/main/res/values-sl/strings.xml",
+    "app/src/main/res/values-sr/strings.xml",
+    "app/src/main/res/values-ur/strings.xml",
+    "app/src/main/res/values-vi/strings.xml",
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "Copyright (c) 2021-2025 Logan Magee"
+SPDX-License-Identifier = "Apache-2.0 AND ISC"
+
+[[annotations]]
+path = "app/src/main/res/values-zh-rTW/strings.xml"
+precedence = "aggregate"
+SPDX-FileCopyrightText = [
+    "Copyright (c) 2021-2022 Logan Magee",
+    "Copyright (c) 2021-2025 Logan Magee",
+]
+SPDX-License-Identifier = "Apache-2.0 AND ISC"
+
+[[annotations]]
+path = [
+    "app/src/main/res/values-az/strings.xml",
+    "app/src/main/res/values-ja/strings.xml",
+    "app/src/main/res/values-ms/strings.xml",
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = [
+    "Copyright (c) 2021-2023 Logan Magee",
+    "Copyright (c) 2021-2024 Logan Magee",
+]
+SPDX-License-Identifier = "Apache-2.0 AND ISC"
+
+[[annotations]]
+path = [
+    "app/src/main/res/values-ml/strings.xml",
+    "app/src/main/res/values-ta/strings.xml",
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = [
+    "Copyright (c) 2021-2023 Logan Magee",
+    "Copyright (c) 2021-2025 Logan Magee",
+]
+SPDX-License-Identifier = "Apache-2.0 AND ISC"
+
+[[annotations]]
+path = [
+    "app/src/main/res/values-hu/strings.xml",
+    "app/src/main/res/values-lt/strings.xml",
+    "app/src/main/res/values-nn/strings.xml",
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = [
+    "Copyright (c) 2021-2024 Logan Magee",
+    "Copyright (c) 2021-2025 Logan Magee",
+]
+SPDX-License-Identifier = "Apache-2.0 AND ISC"
+
+[[annotations]]
+path = [
+    "app/src/main/res/values-eo/strings.xml",
+    "app/src/main/res/values-in/strings.xml",
+    "app/src/main/res/values-ro/strings.xml",
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = [
+    "Copyright (c) 2021-2022 Logan Magee",
+    "Copyright (c) 2021-2023 Logan Magee",
+    "Copyright (c) 2021-2024 Logan Magee",
+]
+SPDX-License-Identifier = "Apache-2.0 AND ISC"
+
+[[annotations]]
+path = [
+    "app/src/main/res/values-da/strings.xml",
+    "app/src/main/res/values-nb-rNO/strings.xml",
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = [
+    "Copyright (c) 2021-2022 Logan Magee",
+    "Copyright (c) 2021-2023 Logan Magee",
+    "Copyright (c) 2021-2025 Logan Magee",
+]
+SPDX-License-Identifier = "Apache-2.0 AND ISC"
+
+[[annotations]]
+path = [
+    "app/src/main/res/values-ar/strings.xml",
+    "app/src/main/res/values-cs/strings.xml",
+    "app/src/main/res/values-iw/strings.xml",
+    "app/src/main/res/values-pt-rBR/strings.xml",
+    "app/src/main/res/values-pt/strings.xml",
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = [
+    "Copyright (c) 2021-2023 Logan Magee",
+    "Copyright (c) 2021-2024 Logan Magee",
+    "Copyright (c) 2021-2025 Logan Magee",
+]
+SPDX-License-Identifier = "Apache-2.0 AND ISC"
+
+[[annotations]]
+path = [
+    "app/src/main/res/values-de/strings.xml",
+    "app/src/main/res/values-es/strings.xml",
+    "app/src/main/res/values-fr/strings.xml",
+    "app/src/main/res/values-it/strings.xml",
+    "app/src/main/res/values-ko/strings.xml",
+    "app/src/main/res/values-nl/strings.xml",
+    "app/src/main/res/values-pl/strings.xml",
+    "app/src/main/res/values-ru/strings.xml",
+    "app/src/main/res/values-sv/strings.xml",
+    "app/src/main/res/values-tr/strings.xml",
+    "app/src/main/res/values-uk/strings.xml",
+    "app/src/main/res/values-zh-rCN/strings.xml",
+    "app/src/main/res/values/strings.xml",
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = [
+    "Copyright (c) 2021-2022 Logan Magee",
+    "Copyright (c) 2021-2023 Logan Magee",
+    "Copyright (c) 2021-2024 Logan Magee",
+    "Copyright (c) 2021-2025 Logan Magee",
+]
+SPDX-License-Identifier = "Apache-2.0 AND ISC"
