@@ -1,30 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
-
 <!--
 SPDX-FileCopyrightText: © 2022 The Accrescent Contributors
 
 SPDX-License-Identifier: Apache-2.0
--->
-
-<resources>
+--><resources>
     <string name="app_list">Aplicații</string>
     <string name="installed">Instalată</string>
     <string name="app_updates">Actualizări</string>
-    <string name="settings">Reglări</string>
+    <string name="settings">Setări</string>
     <string name="install">Instalează</string>
     <string name="uninstall">Dezinstalează</string>
     <string name="update">Actualizează</string>
     <string name="open">Deschide</string>
     <string name="dynamic_color">Culoare dinamică / Material You</string>
-    <string name="dynamic_color_desc">Aspectul aplicației pe baza paletei de culori a sistemului</string>
+    <string name="dynamic_color_desc">Adaptează tema aplicației la paleta de culori a sistemului</string>
     <string name="no_apps_installed">Nicio aplicație instalată</string>
     <string name="up_to_date">Toate aplicațiile sunt actualizate</string>
     <string name="user_action_required">Este necesară acțiunea utilizatorului</string>
-    <string name="cant_find_app">Nu am putut găsi această aplicație</string>
+    <string name="cant_find_app">Scuze, nu am putut găsi această aplicație</string>
     <string name="version">Versiune: %1$s</string>
     <string name="sig_verify_failed">verificarea semnăturii a eșuat</string>
     <string name="repodata_timestamp_less">timpul datelor din depozit e mai mic decât valoarea salvată</string>
-    <string name="open_link">Deschide legătura</string>
+    <string name="open_link">Deschide linkul</string>
     <string name="customization">Personalizare</string>
     <string name="source_code">Codul sursă</string>
     <string name="about">Despre</string>
@@ -34,17 +31,71 @@ SPDX-License-Identifier: Apache-2.0
     <string name="unmetered">Nelimitat</string>
     <string name="automatic_updates">Actualizări automate</string>
     <string name="not_roaming">Fără roaming</string>
-    <string name="update_success">%1$s a fost actualizată cu succes.</string>
+    <string name="update_success">%1$s s-a actualizat cu succes.</string>
     <string name="any">Toate</string>
     <string name="automatic_updates_desc">Dacă să se actualizeze automat aplicațiile. Arată o notificare dacă este dezactivată.</string>
     <string name="update_available">Actualizare disponibilă</string>
-    <string name="update_finished">Actualizare terminată</string>
+    <string name="update_finished">Actualizarea s-a terminat</string>
     <string name="back_button">Înapoi</string>
     <string name="enable">Activează</string>
     <string name="donate">Donează</string>
     <string name="donate_desc">Donează pentru a susține Accrescent</string>
-    <string name="theme">Aspect</string>
+    <string name="theme">Temă</string>
     <string name="system">Sistem</string>
-    <string name="light">Luminos</string>
-    <string name="dark">Întunecos</string>
+    <string name="light">Luminoasă</string>
+    <string name="dark">Întunecată</string>
+    <string name="app_details_error_apk_download_failed">A apărut o eroare la descărcarea fișierelor APK ale aplicației.</string>
+    <string name="app_details_error_app_incompatible">Această aplicație este incompatibilă cu dispozitivul tău și nu poate fi instalată.</string>
+    <string name="app_details_error_app_not_found">Aplicația nu poate fi instalată deoarece nu mai poate fi găsită pe server.</string>
+    <string name="app_details_error_app_store_unreachable">Magazinul de aplicații nu poate fi accesat momentan. Te rog să verifici conexiunea la rețea și să încerci din nou.</string>
+    <string name="app_details_error_canceled">Solicitarea de instalare a fost anulată.</string>
+    <string name="app_details_error_file_open_failed">Descărcarea aplicației pe disc a eșuat. Te rog să eliberezi spațiu de stocare și să încerci din nou.</string>
+    <string name="app_details_error_install_reqs_not_met">Instalarea nu a putut fi efectuată cu parametrii necesari. Te rog să eliberezi spațiu de stocare și să încerci din nou.</string>
+    <string name="app_details_error_invalid_server_response">Serverul a furnizat date invalide. Poate vrei să raportezi acest lucru ca pe o eroare dezvoltatorilor Accrescent.</string>
+    <string name="app_details_error_io_error">Descărcarea a fost întreruptă. Te rog să verifici conexiunea la rețea și să încerci din nou.</string>
+    <string name="app_details_error_not_already_installed">S-a încercat actualizarea, dar aplicația nu era instalată deja.</string>
+    <string name="app_details_error_package_verification_failed">Aplicația nu a putut fi verificată ca fiind legitimă. Te rog să încerci din nou mai târziu.</string>
+    <string name="app_details_error_timeout">Operațiunea a expirat. Te rog să încerci din nou.</string>
+    <string name="app_details_error_unknown">A apărut o eroare necunoscută. Poate vrei să raportezi acest lucru ca pe o eroare dezvoltatorilor Accrescent.</string>
+    <string name="app_details_network_error">A apărut o eroare de rețea. Te rog să verifici conexiunea la rețea și să încerci din nou.</string>
+    <string name="app_details_timeout_error">Solicitarea a expirat. Te rog să verifici conexiunea la rețea și să încerci din nou.</string>
+    <string name="app_details_unknown_error">A apărut o eroare necunoscută.</string>
+    <string name="cancel">Anulează</string>
+    <string name="close">Închide</string>
+    <string name="donate_card_heading">Donează astăzi</string>
+    <string name="donate_card_desc">Accrescent are nevoie de susținerea ta pentru a continua.</string>
+    <string name="donate_card_donate_btn">Donează</string>
+    <string name="donate_card_dismiss_btn">Închide</string>
+    <string name="donate_card_info_btn">Află mai multe</string>
+    <string name="downloading_with_progress">Se descarcă: %1$s din %2$d MiB</string>
+    <string name="downloading_app">Se descarcă aplicația</string>
+    <string name="error_while_loading_more_items">A apărut o eroare în timpul încărcării mai multor elemente. Verifică conexiunea la rețea și încearcă din nou.</string>
+    <string name="error_while_refreshing">A apărut o eroare în timpul reîmprospătării. Verifică conexiunea la rețea și încearcă din nou.</string>
+    <string name="installation_failed">Instalarea a eșuat</string>
+    <string name="install_failed_notif_body_generic">Operațiunea a eșuat dintr-un motiv necunoscut.</string>
+    <string name="install_failed_notif_body_aborted">Operațiunea a fost întreruptă.</string>
+    <string name="install_failed_notif_body_blocked">Operațiunea a fost blocată de sistem.</string>
+    <string name="install_failed_notif_body_blocked_by_package">Operațiunea a fost blocată de aplicația %1$s.</string>
+    <string name="install_failed_notif_body_conflict">Operațiunea intră în conflict cu o aplicație existentă.</string>
+    <string name="install_failed_notif_body_conflict_with_package">Operațiunea intră în conflict cu aplicația %1$s.</string>
+    <string name="install_failed_notif_body_app_incompatible">Aplicația nu este compatibilă cu dispozitivul.</string>
+    <string name="install_failed_notif_body_app_invalid">Fișierele aplicației sunt invalide.</string>
+    <string name="install_failed_notif_body_storage">A apărut o problemă cu spațiul de stocare. Asigură-te că ai suficient spațiu liber.</string>
+    <string name="install_failed_notif_body_timeout">Operațiunea a expirat.</string>
+    <string name="installation_finished">Instalarea s-a terminat.</string>
+    <string name="installing">Se instalează</string>
+    <string name="internal_error">A apărut o eroare internă. Probabil este o eroare. Dacă poți, te rog să o raportezi dezvoltatorilor.</string>
+    <string name="pending">În așteptare</string>
+    <string name="retry">Reîncearcă</string>
+    <string name="unarchive">Dezarhivează</string>
+    <string name="unarchive_failed">Dezarhivarea a eșuat</string>
+    <string name="unarchive_finished">Dezarhivarea s-a terminat</string>
+    <string name="update_failed">Actualizarea a eșuat</string>
+    <string name="no_apps_available">Nicio aplicație disponibilă</string>
+    <string name="update_available_for_app">O actualizare este disponibilă pentru %1$s.</string>
+    <string name="go_back">Revino</string>
+    <string name="install_success_notif_body">%1$s s-a instalat cu succes.</string>
+    <string name="unarchive_success_notif_body">%1$s s-a dezarhivat cu succes.</string>
+    <string name="app_details_error_internal">A apărut o eroare internă. Poate vrei să raportezi acest lucru ca pe o eroare dezvoltatorilor Accrescent.</string>
+    <string name="app_details_error_installation_unavailable">Serviciile de instalare sunt indisponibile. Este posibil să ai restricții impuse de administrator.</string>
 </resources>
