@@ -7,13 +7,21 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
-        maven {
-            name = "buf"
-            url = uri("https://buf.build/gen/maven")
+        exclusiveContent {
+            forRepository {
+                maven {
+                    name = "buf"
+                    url = uri("https://buf.build/gen/maven")
+                }
+            }
+            filter {
+                includeGroup("build.buf.gen")
+            }
         }
     }
 }
 pluginManagement {
+    includeBuild("server/build-logic")
     repositories {
         google()
         mavenCentral()
@@ -22,3 +30,7 @@ pluginManagement {
 }
 rootProject.name = "Accrescent"
 include(":app")
+include(":server")
+include(":server:detekt-rules")
+
+includeBuild("server/testdata")
