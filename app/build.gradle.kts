@@ -171,7 +171,7 @@ room {
 
 dependencies {
     implementation(libs.activity.compose)
-    implementation(libs.appstore.api)
+    implementation(libs.appstore.api.grpc.kotlin.lite)
     implementation(libs.arrow.core)
     implementation(libs.bouncycastle)
     implementation(libs.coil)

@@ -2,7 +2,9 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 
+/.env
 /build
+/integration-test.properties
 /keystore.properties
 /.gradle
 /.idea
