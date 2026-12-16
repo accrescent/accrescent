@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: © 2023 Logan Magee
 #
-# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-License-Identifier: Apache-2.0
 
 name: CI
 
@@ -14,25 +14,26 @@ permissions:
   contents: read
 
 jobs:
-  build-jvm:
+  app-build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
         with:
-          persist-credentials: false
+          persist-credentials:  false
       - uses: actions/setup-java@v6.3.0
         with:
           distribution: temurin
           java-version: 25
+          cache: gradle
       - uses: gradle/actions/setup-gradle@v6.5.0
         with:
           # The default cache-provider of "enhanced" requires agreeing to the Gradle ToS, which has
           # questionable terms, so use the open source cache provider instead. See
           # https://github.com/gradle/actions/issues/917.
           cache-provider: basic
-      - run: ./gradlew assemble
+      - run: ./gradlew -p app build
 
-  lint:
+  server-build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
@@ -48,9 +49,9 @@ jobs:
           # questionable terms, so use the open source cache provider instead. See
           # https://github.com/gradle/actions/issues/917.
           cache-provider: basic
-      - run: ./gradlew lint
+      - run: ./gradlew -p server assemble
 
-  test:
+  server-lint:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
@@ -66,14 +67,32 @@ jobs:
           # questionable terms, so use the open source cache provider instead. See
           # https://github.com/gradle/actions/issues/917.
           cache-provider: basic
-      - run: ./gradlew test
+      - run: ./gradlew -p server lint
+
+  server-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v6.3.0
+        with:
+          distribution: temurin
+          java-version: 25
+      - uses: gradle/actions/setup-gradle@v6.5.0
+        with:
+          # The default cache-provider of "enhanced" requires agreeing to the Gradle ToS, which has
+          # questionable terms, so use the open source cache provider instead. See
+          # https://github.com/gradle/actions/issues/917.
+          cache-provider: basic
+      - run: ./gradlew -p server test
       - if: always()
         uses: actions/upload-artifact@v7.0.2
         with:
           name: test-output
           path: server/build/reports/tests/test/
 
-  integration-test:
+  server-integration-test:
     permissions:
       contents: read
       id-token: write
@@ -85,8 +104,8 @@ jobs:
     # conditions (see
     # https://docs.cloud.google.com/iam/docs/workload-identity-federation-with-deployment-pipelines#conditions).
     if: >-
-      github.repository == 'accrescent/server' &&
-      (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == 'accrescent/server')
+      github.repository == 'accrescent/accrescent' &&
+      (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == 'accrescent/accrescent')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
@@ -98,10 +117,8 @@ jobs:
           java-version: 25
       - uses: gradle/actions/setup-gradle@v6.5.0
         with:
-          # The default cache-provider of "enhanced" requires agreeing to the Gradle ToS, which has
-          # questionable terms, so use the open source cache provider instead. See
-          # https://github.com/gradle/actions/issues/917.
-          cache-provider: basic
+          # Add some extra protection against cache poisoning
+          cache-disabled: true
       - uses: google-github-actions/auth@v3.0.0
         with:
           project_id: ${{ vars.GOOGLE_CLOUD_PROJECT_ID }}
@@ -110,7 +127,7 @@ jobs:
       # Use intermediate environment variables for a little extra security. See
       # https://docs.github.com/en/actions/reference/security/secure-use#use-an-intermediate-environment-variable.
       - run: >
-          ./gradlew integrationTest
+          ./gradlew -p server integrationTest
           -PintegrationTest.secretManager.secretVersion="$SECRET_MANAGER_TEST_SECRET_VERSION"
           -PintegrationTest.gcs.bucket="$GCS_TEST_BUCKET"
         env:

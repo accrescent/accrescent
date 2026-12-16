@@ -13,7 +13,7 @@ SPDX-License-Identifier: Apache-2.0 AND ISC
 
 <div align="center">
 
-[![Build](https://github.com/accrescent/accrescent/actions/workflows/build.yaml/badge.svg)](https://github.com/accrescent/accrescent/actions/workflows/build.yaml)
+[![CI](https://github.com/accrescent/accrescent/actions/workflows/ci.yaml/badge.svg)](https://github.com/accrescent/accrescent/actions/workflows/ci.yaml)
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=accrescent_accrescent&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=accrescent_accrescent)
 [![Weblate](https://hosted.weblate.org/widgets/accrescent/-/client/svg-badge.svg)](https://hosted.weblate.org/engage/accrescent/)
 
