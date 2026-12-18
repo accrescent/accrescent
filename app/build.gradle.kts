@@ -54,6 +54,7 @@ android {
     buildToolsVersion = "37.0.0"
 
     androidResources {
+        generateLocaleConfig = true
         localeFilters.addAll(listOf(
             "ar",
             "az",
