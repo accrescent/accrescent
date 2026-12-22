@@ -119,7 +119,7 @@ jobs:
         with:
           # Add some extra protection against cache poisoning
           cache-disabled: true
-      - uses: google-github-actions/auth@v3.0.0
+      - uses: google-github-actions/auth@v3.1.0
         with:
           project_id: ${{ vars.GOOGLE_CLOUD_PROJECT_ID }}
           service_account: ${{ vars.GOOGLE_CLOUD_SERVICE_ACCOUNT }}
