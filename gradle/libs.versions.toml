@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: Apache-2.0
 
 [versions]
-activity-compose = "1.13.0"
+activity-compose = "1.13.1"
 agp = "9.5.3"
 apksig = "9.5.3"
 appstore-api = "1.5.0.4.20261126001242.e6386cd07bc7"
