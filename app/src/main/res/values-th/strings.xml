@@ -71,8 +71,8 @@
     <string name="dynamic_color">สีแบบไดนามิก / Material You</string>
     <string name="dynamic_color_desc">ตกแต่งแอปตามจานสีของระบบ</string>
     <string name="about">เกี่ยวกับ</string>
-    <string name="source_code">รหัสต้นทาง</string>
-    <string name="source_code_desc">ดูรหัสต้นทางของ Accrescent</string>
+    <string name="source_code">ซอร์สโค้ด</string>
+    <string name="source_code_desc">ดูซอร์สโค้ดของ Accrescent</string>
     <string name="open_link">เปิดลิงก์</string>
     <string name="no_apps_available">ไม่มีแอปให้ใช้งาน</string>
     <string name="no_apps_installed">ไม่มีแอปที่ติดตั้ง</string>
