@@ -39,7 +39,7 @@ class UpdatableAppsViewModel @Inject constructor(
     private val appManager: AppManager,
     private val appService: AppServiceGrpcKt.AppServiceCoroutineStub,
 ) : ViewModel() {
-    private val updatableAppIds = MutableStateFlow(emptyList<String>())
+    private val updatableAppIds = MutableStateFlow(emptySet<String>())
     val appListings = Pager(
         config = PagingConfig(pageSize = PAGE_SIZE, enablePlaceholders = false),
         pagingSourceFactory = { AppListingPagingSource(appService) },
@@ -62,8 +62,14 @@ class UpdatableAppsViewModel @Inject constructor(
             when (intent.action) {
                 Intent.ACTION_PACKAGE_ADDED,
                 Intent.ACTION_PACKAGE_REPLACED -> {
-                    viewModelScope.launch {
-                        updateUpdatabilityForApp(receivedAppId)
+                    if (appManager.selfResponsibleForUpdatingPackage(receivedAppId)) {
+                        viewModelScope.launch {
+                            updateUpdatabilityForApp(receivedAppId)
+                        }
+                    } else {
+                        updatableAppIds.update { appIds ->
+                            appIds - receivedAppId
+                        }
                     }
                 }
 
@@ -95,7 +101,11 @@ class UpdatableAppsViewModel @Inject constructor(
 
     fun loadUpdatableAppIds() {
         viewModelScope.launch {
-            for (appId in getAppIdsSelfResponsibleForUpdating()) {
+            val responsibleAppIds = getAppIdsSelfResponsibleForUpdating().toSet()
+            updatableAppIds.update { appIds ->
+                appIds.intersect(responsibleAppIds)
+            }
+            for (appId in responsibleAppIds) {
                 updateUpdatabilityForApp(appId)
             }
         }
@@ -111,9 +121,11 @@ class UpdatableAppsViewModel @Inject constructor(
             is Either.Left -> false
             is Either.Right -> result.value
         }
-        if (isUpdateAvailable) {
-            updatableAppIds.update { appIds ->
+        updatableAppIds.update { appIds ->
+            if (isUpdateAvailable) {
                 appIds + appId
+            } else {
+                appIds - appId
             }
         }
     }
